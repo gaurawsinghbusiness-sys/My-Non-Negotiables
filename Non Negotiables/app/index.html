@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Non-Negotiables</title>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --bg-color: #111827; /* Dark blue-gray background */
+            --container-bg: #ffffff;
+            --text-color: #212529; /* Text color for inside the container */
+            --header-text-color: #f9fafb; /* Light text for header */
+            --header-subtle-text-color: #d1d5db; /* Light subtle text for header */
+            --primary-color: #2c3e50;
+            --subtle-text-color: #6c757d;
+            --border-color: #dee2e6;
+            --shadow-color: rgba(0, 0, 0, 0.25); /* Darker shadow for contrast */
+            --danger-color: #e74c3c;
+            --start-color: #2ecc71;
+            --keep-color: #3498db;
+            --stop-color: #e74c3c;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 3rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #root {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin: 0;
+            color: var(--header-text-color);
+        }
+
+        header p {
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            color: var(--header-subtle-text-color);
+            margin-top: 0.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .notes-container {
+            background-color: var(--container-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+
+        .start .section-header { border-bottom: 2px solid var(--start-color); }
+        .start .section-header h2 { color: var(--start-color); }
+
+        .keep .section-header { border-bottom: 2px solid var(--keep-color); }
+        .keep .section-header h2 { color: var(--keep-color); }
+        
+        .stop .section-header { border-bottom: 2px solid var(--stop-color); }
+        .stop .section-header h2 { color: var(--stop-color); }
+
+        .add-btn {
+            background-color: #f1f3f5;
+            border: none;
+            color: var(--subtle-text-color);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+        .add-btn svg { width: 16px; height: 16px; }
+        .start .add-btn:hover { background-color: var(--start-color); color: white; }
+        .keep .add-btn:hover { background-color: var(--keep-color); color: white; }
+        .stop .add-btn:hover { background-color: var(--stop-color); color: white; }
+        
+        .note-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .note-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            position: relative;
+            transition: background-color 0.2s ease;
+        }
+
+        .note-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .note-item-content {
+            flex-grow: 1;
+            cursor: pointer;
+            line-height: 1.5;
+            padding-right: 2.5rem; /* Space for delete button */
+        }
+
+        .note-item input[type="text"] {
+            width: 100%;
+            border: none;
+            background-color: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 0;
+            outline: none;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .delete-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%) scale(0.8);
+            background-color: transparent;
+            border: none;
+            color: var(--subtle-text-color);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+
+        .delete-btn svg { width: 18px; height: 18px; }
+        .note-item:hover .delete-btn { opacity: 1; transform: translateY(-50%) scale(1); }
+        .delete-btn:hover { background-color: #e9ecef; color: var(--danger-color); }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            padding-top: 1rem;
+        }
+
+        .screenshot-btn {
+            background: linear-gradient(45deg, #3a557c, #2c3e50);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.75rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .screenshot-btn svg { width: 20px; height: 20px; }
+        .screenshot-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(44, 62, 80, 0.25);
+        }
+        .screenshot-btn:active {
+            transform: translateY(-1px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        footer p {
+            margin: 0;
+            color: var(--header-subtle-text-color);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+            .notes-container {
+                padding: 1.5rem;
+            }
+        }
+
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
